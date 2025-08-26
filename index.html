@@ -142,7 +142,7 @@
             font-size: 1.2rem;
         }
 
-        /* محتلو Dashboard */
+        /* محتوى Dashboard */
         .dashboard {
             background: rgba(10, 36, 99, 0.5);
             border-radius: 15px;
@@ -414,6 +414,56 @@
             box-shadow: 0 0 10px var(--accent-color);
         }
 
+        /* صفحة تسجيل الدخول */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(5, 25, 35, 0.9), rgba(10, 36, 99, 0.9)), url('https://images.unsplash.com/photo-1640826514546-7d2eab70a4e5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2072&q=80') no-repeat center center/cover;
+        }
+
+        .login-box {
+            background: rgba(5, 25, 35, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(62, 146, 204, 0.5);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .login-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .login-tab.active {
+            background: var(--gradient);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
         /* تأثيرات للعناصر عند التمرير */
         .fade-in {
             opacity: 0;
@@ -424,6 +474,53 @@
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* الرسوم البيانية */
+        .chart-container {
+            background: rgba(5, 25, 35, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 0 15px rgba(62, 146, 204, 0.3);
+        }
+
+        .chart {
+            height: 300px;
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 100%;
+            padding: 0 20px;
+        }
+
+        .chart-bar {
+            width: 40px;
+            background: var(--gradient);
+            border-radius: 5px 5px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+        }
+
+        .chart-bar:hover {
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .chart-bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
         }
 
         /* تصميم متجاوب */
@@ -451,149 +548,124 @@
             .logo {
                 font-size: 2rem;
             }
+            
+            .login-box {
+                padding: 20px;
+            }
+        }
+
+        /* إخفاء الصفحات */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
         }
     </style>
 </head>
 <body>
-    <!-- شعار متحرك -->
-    <div class="logo-container">
-        <div class="logo">KLEIM</div>
-    </div>
-
-    <!-- شريط ترحيب متحرك -->
-    <div class="welcome-bar">
-        <div class="welcome-text">
-            🎉 مرحباً بك في منصة كليم الاستثمارية - استثمر بذكاء وحقق أرباحاً مذهلة 🎉
-        </div>
-    </div>
-
-    <div class="container">
-        <div class="main-content">
-            <!-- القائمة الجانبية -->
-            <div class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
-                    <li><a href="#"><i class="fas fa-wallet"></i> المحفظة</a></li>
-                    <li><a href="#"><i class="fas fa-chart-line"></i> الاستثمار</a></li>
-                    <li><a href="#"><i class="fas fa-users"></i> فريقك</a></li>
-                    <li><a href="#"><i class="fas fa-gift"></i> عجلة الحظ</a></li>
-                    <li><a href="#"><i class="fas fa-coins"></i> العمليات</a></li>
-                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
-                    <li><a href="#"><i class="fas fa-headset"></i> الدعم الفني</a></li>
-                </ul>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="logo-container" style="background: transparent; border: none; margin-bottom: 20px;">
+                <div class="logo">KLEIM</div>
             </div>
-
-            <!-- المحتوى الرئيسي -->
-            <div class="dashboard">
-                <h2>لوحة التحكم</h2>
-                <p>مرحباً بك، محمد! <span id="current-date"></span></p>
-
-                <div class="dashboard-grid">
-                    <div class="card">
-                        <h3>رصيد المحفظة</h3>
-                        <div class="balance"><span class="currency">$</span> 5,430.00</div>
-                        <p>بالدولار الأمريكي</p>
-                    </div>
-
-                    <div class="card">
-                        <h3>أرباح هذا الشهر</h3>
-                        <div class="balance"><span class="currency">$</span> 1,250.50</div>
-                        <p>+15% عن الشهر الماضي</p>
-                    </div>
-
-                    <div class="card">
-                        <h3>أعضاء فريقك</h3>
-                        <div class="balance">47</div>
-                        <p>+5 أعضاء جدد هذا الأسبوع</p>
-                    </div>
-
-                    <div class="card">
-                        <h3>عملياتك النشطة</h3>
-                        <div class="balance">3</div>
-                        <p>جميعها بحالة جيدة</p>
-                    </div>
+            
+            <div class="login-box">
+                <div class="login-tabs">
+                    <div class="login-tab active" data-tab="login">تسجيل الدخول</div>
+                    <div class="login-tab" data-tab="register">إنشاء حساب</div>
                 </div>
-
-                <!-- أزرار الإيداع والسحب -->
-                <div style="text-align: center; margin: 20px 0;">
-                    <button class="btn btn-glow" style="margin-left: 10px;"><i class="fas fa-download"></i> سحب</button>
-                    <button class="btn btn-glow"><i class="fas fa-upload"></i> إيداع</button>
-                </div>
-
-                <!-- نموذج الإيداع -->
-                <div class="transaction-form">
-                    <h3><i class="fas fa-upload"></i> عملية الإيداع</h3>
+                
+                <form id="loginForm" class="login-form active">
                     <div class="form-group">
-                        <label for="deposit-amount">المبلغ (أقل عملية إيداع 20$)</label>
-                        <input type="number" id="deposit-amount" min="20" placeholder="أدخل المبلغ">
+                        <label for="login-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="login-email" required>
                     </div>
+                    
                     <div class="form-group">
-                        <label for="deposit-method">طريقة الدفع</label>
-                        <select id="deposit-method">
-                            <option value="binance">محفظة بينانس</option>
-                            <option value="credit-card">بطاقة ائتمان</option>
-                            <option value="bank-transfer">تحويل بنكي</option>
+                        <label for="login-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    
+                    <button type="button" id="loginBtn" class="btn btn-glow" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                </form>
+                
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="register-name"><i class="fas fa-user"></i> الاسم الكامل (حسب الهوية)</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-birthdate"><i class="fas fa-calendar"></i> تاريخ الميلاد</label>
+                        <input type="date" id="register-birthdate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <div style="display: flex;">
+                            <select style="width: 30%; margin-left: 10px;">
+                                <option>+966</option>
+                                <option>+965</option>
+                                <option>+971</option>
+                                <option>+973</option>
+                                <option>+968</option>
+                            </select>
+                            <input type="tel" id="register-phone" style="width: 70%;" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-country"><i class="fas fa-globe"></i> الدولة</label>
+                        <select id="register-country" required>
+                            <option value="">اختر الدولة</option>
+                            <option value="SA">المملكة العربية السعودية</option>
+                            <option value="AE">الإمارات العربية المتحدة</option>
+                            <option value="KW">الكويت</option>
+                            <option value="QA">قطر</option>
+                            <option value="BH">البحرين</option>
+                            <option value="OM">عُمان</option>
+                            <option value="JO">الأردن</option>
+                            <option value="LB">لبنان</option>
+                            <option value="EG">مصر</option>
                         </select>
                     </div>
-                    <button class="btn"><i class="fas fa-check"></i> تأكيد الإيداع</button>
-                </div>
-
-                <!-- مستويات VIP -->
-                <h2 style="margin-top: 40px;">عروض الاستثمار الحصرية</h2>
-                <div class="vip-levels">
-                    <!-- VIP 1 -->
-                    <div class="vip-card">
-                        <h3>VIP 1</h3>
-                        <div class="price">$100</div>
-                        <ul class="features">
-                            <li><i class="fas fa-check"></i> ربح يومي: 2%</li>
-                            <li><i class="fas fa-check"></i> مهمة يومية: إيداع $10</li>
-                            <li><i class="fas fa-check"></i> دعم مميز</li>
-                        </ul>
-                        <button class="btn">استثمر الآن</button>
-                    </div>
-
-                    <!-- VIP 2 -->
-                    <div class="vip-card">
-                        <h3>VIP 2</h3>
-                        <div class="price">$500</div>
-                        <ul class="features">
-                            <li><i class="fas fa-check"></i> ربح يومي: 3%</li>
-                            <li><i class="fas fa-check"></i> مهمة يومية: إيداع $50</li>
-                            <li><i class="fas fa-check"></i> دعم مميز</li>
-                        </ul>
-                        <button class="btn">استثمر الآن</button>
-                    </div>
-
-                    <!-- VIP 3 -->
-                    <div class="vip-card">
-                        <h3>VIP 3</h3>
-                        <div class="price">$1000</div>
-                        <ul class="features">
-                            <li><i class="fas fa-check"></i> ربح يومي: 4%</li>
-                            <li><i class="fas fa-check"></i> مهمة يومية: إيداع $100</li>
-                            <li><i class="fas fa-check"></i> دعم مميز + هدايا</li>
-                        </ul>
-                        <button class="btn">استثمر الآن</button>
-                    </div>
-                </div>
-
-                <!-- عجلة الحظ -->
-                <div class="wheel-container">
-                    <h2><i class="fas fa-gift"></i> عجلة الحظ</h2>
-                    <p>لديك فرصة واحدة مجانية اليوم، الدوران الإضافي بـ 20$ للدورة</p>
                     
-                    <div class="wheel">
-                        <div class="wheel-img"></div>
-                        <div class="wheel-pointer"></div>
+                    <div class="form-group">
+                        <label for="register-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <input type="password" id="register-password" required>
                     </div>
                     
-                    <button class="btn" style="margin-top: 20px;"><i class="fas fa-sync"></i> دوران مجاني (1 متبقي)</button>
-                </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    
+                    <button type="button" id="registerBtn" class="btn btn-glow" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> إنشاء حساب
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button type="button" id="showBiometric" class="btn" style="background: transparent; border: 1px solid var(--accent-color);">
+                            <i class="fas fa-camera"></i> التوثيق الحيوي
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        <!-- قسم التوثيق الحيوي (سيظهر عند التسجيل) -->
+    <!-- التوثيق الحيوي (سيظهر عند الطلب) -->
+    <div id="biometricPage" class="page">
         <div class="biometric-verification">
             <h2><i class="fas fa-camera"></i> التوثيق الحيوي</h2>
             <p>لبدء عملية التحقق، يرجى اتباع التعليمات التالية:</p>
@@ -612,7 +684,210 @@
                 <li>4. أومض بعينيك ثلاث مرات</li>
             </ul>
             
-            <button class="btn"><i class="fas fa-check-circle"></i> بدء التحقق</button>
+            <button class="btn" id="startVerification"><i class="fas fa-check-circle"></i> بدء التحقق</button>
+            <button class="btn" id="backToRegister" style="background: transparent; border: 1px solid var(--accent-color); margin-right: 10px;">
+                <i class="fas fa-arrow-right"></i> رجوع
+            </button>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="page">
+        <!-- شعار متحرك -->
+        <div class="logo-container">
+            <div class="logo">KLEIM</div>
+        </div>
+
+        <!-- شريط ترحيب متحرك -->
+        <div class="welcome-bar">
+            <div class="welcome-text">
+                🎉 مرحباً بك في منصة كليم الاستثمارية - استثمر بذكاء وحقق أرباحاً مذهلة 🎉
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="main-content">
+                <!-- القائمة الجانبية -->
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" data-page="dashboard"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#" data-page="wallet"><i class="fas fa-wallet"></i> المحفظة</a></li>
+                        <li><a href="#" data-page="investment"><i class="fas fa-chart-line"></i> الاستثمار</a></li>
+                        <li><a href="#" data-page="team"><i class="fas fa-users"></i> فريقك</a></li>
+                        <li><a href="#" data-page="luck"><i class="fas fa-gift"></i> عجلة الحظ</a></li>
+                        <li><a href="#" data-page="transactions"><i class="fas fa-coins"></i> العمليات</a></li>
+                        <li><a href="#" data-page="market"><i class="fas fa-chart-bar"></i> حركة السوق</a></li>
+                        <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                        <li><a href="#" data-page="support"><i class="fas fa-headset"></i> الدعم الفني</a></li>
+                        <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a></li>
+                    </ul>
+                </div>
+
+                <!-- محتوى الصفحات -->
+                <div class="page-content">
+                    <!-- لوحة التحكم -->
+                    <div id="dashboard" class="page active">
+                        <div class="dashboard">
+                            <h2>لوحة التحكم</h2>
+                            <p>مرحباً بك، محمد! <span id="current-date"></span></p>
+
+                            <div class="dashboard-grid">
+                                <div class="card">
+                                    <h3>رصيد المحفظة</h3>
+                                    <div class="balance"><span class="currency">$</span> 5,430.00</div>
+                                    <p>بالدولار الأمريكي</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>أرباح هذا الشهر</h3>
+                                    <div class="balance"><span class="currency">$</span> 1,250.50</div>
+                                    <p>+15% عن الشهر الماضي</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>أعضاء فريقك</h3>
+                                    <div class="balance">47</div>
+                                    <p>+5 أعضاء جدد هذا الأسبوع</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>عملياتك النشطة</h3>
+                                    <div class="balance">3</div>
+                                    <p>جميعها بحالة جيدة</p>
+                                </div>
+                            </div>
+
+                            <!-- أزرار الإيداع والسحب -->
+                            <div style="text-align: center; margin: 20px 0;">
+                                <button class="btn btn-glow" style="margin-left: 10px;"><i class="fas fa-download"></i> سحب</button>
+                                <button class="btn btn-glow"><i class="fas fa-upload"></i> إيداع</button>
+                            </div>
+
+                            <!-- رسومات بيانية -->
+                            <div class="chart-container">
+                                <h3><i class="fas fa-chart-line"></i> أداء استثماراتك</h3>
+                                <div class="chart">
+                                    <div class="chart-bars">
+                                        <div class="chart-bar" style="height: 40%;"><div class="chart-bar-label">أسبوع 1</div></div>
+                                        <div class="chart-bar" style="height: 60%;"><div class="chart-bar-label">أسبوع 2</div></div>
+                                        <div class="chart-bar" style="height: 75%;"><div class="chart-bar-label">أسبوع 3</div></div>
+                                        <div class="chart-bar" style="height: 90%;"><div class="chart-bar-label">أسبوع 4</div></div>
+                                        <div class="chart-bar" style="height: 85%;"><div class="chart-bar-label">أسبوع 5</div></div>
+                                        <div class="chart-bar" style="height: 95%;"><div class="chart-bar-label">أسبوع 6</div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- عروض سريعة -->
+                            <h2 style="margin-top: 40px;">عروض الاستثمار الحصرية</h2>
+                            <div class="vip-levels">
+                                <!-- VIP 1 -->
+                                <div class="vip-card">
+                                    <h3>VIP 1</h3>
+                                    <div class="price">$100</div>
+                                    <ul class="features">
+                                        <li><i class="fas fa-check"></i> ربح يومي: 2%</li>
+                                        <li><i class="fas fa-check"></i> مهمة يومية: إيداع $10</li>
+                                        <li><i class="fas fa-check"></i> دعم مميز</li>
+                                    </ul>
+                                    <button class="btn">استثمر الآن</button>
+                                </div>
+
+                                <!-- VIP 2 -->
+                                <div class="vip-card">
+                                    <h3>VIP 2</h3>
+                                    <div class="price">$500</div>
+                                    <ul class="features">
+                                        <li><i class="fas fa-check"></i> ربح يومي: 3%</li>
+                                        <li><i class="fas fa-check"></i> مهمة يومية: إيداع $50</li>
+                                        <li><i class="fas fa-check"></i> دعم مميز</li>
+                                    </ul>
+                                    <button class="btn">استثمر الآن</button>
+                                </div>
+
+                                <!-- VIP 3 -->
+                                <div class="vip-card">
+                                    <h3>VIP 3</h3>
+                                    <div class="price">$1000</div>
+                                    <ul class="features">
+                                        <li><i class="fas fa-check"></i> ربح يومي: 4%</li>
+                                        <li><i class="fas fa-check"></i> مهمة يومية: إيداع $100</li>
+                                        <li><i class="fas fa-check"></i> دعم مميز + هدايا</li>
+                                    </ul>
+                                    <button class="btn">استثمر الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- صفحة المحفظة -->
+                    <div id="wallet" class="page">
+                        <div class="dashboard">
+                            <h2><i class="fas fa-wallet"></i> المحفظة</h2>
+                            
+                            <div class="card">
+                                <h3>رصيدك الحالي</h3>
+                                <div class="balance"><span class="currency">$</span> 5,430.00</div>
+                                <p>بالدولار الأمريكي (USDT)</p>
+                            </div>
+                            
+                            <!-- نموذج الإيداع -->
+                            <div class="transaction-form">
+                                <h3><i class="fas fa-upload"></i> عملية الإيداع</h3>
+                                <div class="form-group">
+                                    <label for="deposit-amount">المبلغ (أقل عملية إيداع 20$)</label>
+                                    <input type="number" id="deposit-amount" min="20" placeholder="أدخل المبلغ">
+                                </div>
+                                <div class="form-group">
+                                    <label for="deposit-method">طريقة الدفع</label>
+                                    <select id="deposit-method">
+                                        <option value="binance">محفظة بينانس</option>
+                                        <option value="credit-card">بطاقة ائتمان</option>
+                                        <option value="bank-transfer">تحويل بنكي</option>
+                                    </select>
+                                </div>
+                                <button class="btn"><i class="fas fa-check"></i> تأكيد الإيداع</button>
+                            </div>
+                            
+                            <!-- نموذج السحب -->
+                            <div class="transaction-form">
+                                <h3><i class="fas fa-download"></i> عملية السحب</h3>
+                                <div class="form-group">
+                                    <label for="withdraw-amount">المبلغ (أقل عملية سحب 30$)</label>
+                                    <input type="number" id="withdraw-amount" min="30" placeholder="أدخل المبلغ">
+                                </div>
+                                <div class="form-group">
+                                    <label for="withdraw-method">طريقة السحب</label>
+                                    <select id="withdraw-method">
+                                        <option value="binance">محفظة بينانس</option>
+                                        <option value="bank-account">حساب بنكي</option>
+                                    </select>
+                                </div>
+                                <button class="btn"><i class="fas fa-check"></i> تأكيد السحب</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- صفحات أخرى سيتم إضافتها هنا -->
+                    <div id="investment" class="page">
+                        <div class="dashboard">
+                            <h2><i class="fas fa-chart-line"></i> عروض الاستثمار</h2>
+                            <p>هنا يمكنك استعراض جميع عروض الاستثمار المتاحة والاستثمار فيها.</p>
+                            <!-- محتوى عروض الاستثمار -->
+                        </div>
+                    </div>
+                    
+                    <div id="team" class="page">
+                        <div class="dashboard">
+                            <h2><i class="fas fa-users"></i> فريقك</h2>
+                            <p>هنا يمكنك إدارة فريقك ومشاهدة أرباحك من الإحالات.</p>
+                            <!-- محتوى إدارة الفريق -->
+                        </div>
+                    </div>
+                    
+                    <!-- باقي الصفحات -->
+                </div>
+            </div>
         </div>
     </div>
 
@@ -625,25 +900,64 @@
             day: 'numeric'
         });
 
-        // تأثير التمرير للعناصر
-        document.addEventListener('DOMContentLoaded', function() {
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            const fadeObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-            
-            fadeElements.forEach(element => {
-                fadeObserver.observe(element);
+        // نظام التبويب في صفحة التسجيل
+        document.querySelectorAll('.login-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab + 'Form').classList.add('active');
             });
         });
 
+        // الانتقال إلى الصفحة الرئيسية عند التسجيل
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            document.getElementById('loginPage').classList.remove('active');
+            document.getElementById('mainPage').classList.add('active');
+        });
+
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            document.getElementById('loginPage').classList.remove('active');
+            document.getElementById('mainPage').classList.add('active');
+        });
+
+        // إظهار التوثيق الحيوي
+        document.getElementById('showBiometric').addEventListener('click', function() {
+            document.getElementById('loginPage').classList.remove('active');
+            document.getElementById('biometricPage').classList.add('active');
+        });
+
+        // الرجوع من التوثيق الحيوي
+        document.getElementById('backToRegister').addEventListener('click', function() {
+            document.getElementById('biometricPage').classList.remove('active');
+            document.getElementById('loginPage').classList.add('active');
+        });
+
+        // نظام التنقل بين الصفحات
+        document.querySelectorAll('.sidebar-menu a[data-page]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // إخفاء جميع الصفحات
+                document.querySelectorAll('.page-content > .page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // إظهار الصفحة المطلوبة
+                document.getElementById(this.dataset.page).classList.add('active');
+            });
+        });
+
+        // تسجيل الخروج
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('mainPage').classList.remove('active');
+            document.getElementById('loginPage').classList.add('active');
+        });
+
         // محاكاة عملية التوثيق الحيوي
-        document.querySelector('.biometric-verification .btn').addEventListener('click', function() {
+        document.getElementById('startVerification').addEventListener('click', function() {
             const steps = document.querySelectorAll('.verification-steps li');
             let currentStep = 0;
             
@@ -656,6 +970,8 @@
                     if (currentStep === steps.length - 1) {
                         setTimeout(() => {
                             alert('تم التحقق بنجاح! سيتم تفعيل حسابك قريباً.');
+                            document.getElementById('biometricPage').classList.remove('active');
+                            document.getElementById('loginPage').classList.add('active');
                         }, 1000);
                     }
                 }
@@ -682,4 +998,4 @@
         });
     </script>
 </body>
-</html>
+                    </html>
